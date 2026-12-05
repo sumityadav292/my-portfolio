@@ -1,4 +1,3 @@
-
 import Navbar from './components/Navbar.jsx';
 import Hero from './components/Hero.jsx';
 import About from './components/About.jsx';
@@ -10,12 +9,6 @@ import './App.css';
 function App() {
   return (
     <div className="portfolio-app">
-      <div className="portfolio-background" aria-hidden="true">
-        <div className="ambient ambient-blue" />
-        <div className="ambient ambient-purple" />
-        <div className="ambient ambient-cyan" />
-      </div>
-
       <Navbar />
 
       <main>

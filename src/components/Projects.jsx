@@ -3,24 +3,22 @@ import {
   FaExternalLinkAlt,
   FaGithub,
   FaReact,
-  FaGamepad ,
   FaCloudSun,
   FaUsers,
-  FaCheckCircle, 
+  FaCheckCircle,
   FaLaptopCode,
   FaFilm,
-
   FaTachometerAlt,
+  FaFolderOpen,
 } from "react-icons/fa";
-import { HiSparkles } from "react-icons/hi2";
 
 const projects = [
   {
     id: 1,
     number: "01",
     title: "Personal Portfolio",
-    category: "PERSONAL WEBSITE",
-    desc: "A responsive developer portfolio showcasing my skills, projects and development journey through a modern user interface.",
+    category: "PORTFOLIO WEBSITE",
+    desc: "A responsive developer portfolio built with React and Tailwind CSS to showcase web development work and technical skills.",
     link: "https://sumityadavportfolio1.netlify.app/",
     tech: ["React.js", "Tailwind CSS", "Framer Motion"],
     icon: <FaLaptopCode />,
@@ -31,8 +29,8 @@ const projects = [
     id: 2,
     number: "02",
     title: "Movie Clone",
-    category: "MOVIE WEB APPLICATION",
-    desc: "A cinematic movie-themed web application featuring an engaging interface and a modern browsing experience.",
+    category: "WEB APPLICATION",
+    desc: "A responsive movie browsing web application with structured catalog layouts and clean media presentation.",
     link: "https://movieclonesumit.vercel.app/",
     tech: ["Web Development", "Responsive UI"],
     icon: <FaFilm />,
@@ -43,8 +41,8 @@ const projects = [
     id: 3,
     number: "03",
     title: "SpeedTest Pro",
-    category: "INTERNET SPEED TESTER",
-    desc: "An interactive internet speed checker designed to help users test their connection and explore network performance through a modern interface.",
+    category: "NETWORK UTILITY",
+    desc: "An internet speed testing web tool built to measure connection speed and display clear network metrics.",
     link: "https://speed-checker-sy.netlify.app/",
     tech: ["React.js", "Vite", "Network Testing"],
     icon: <FaTachometerAlt />,
@@ -55,8 +53,8 @@ const projects = [
     id: 4,
     number: "04",
     title: "Student Information System",
-    category: "WEB APPLICATION",
-    desc: "A student record management application to add, view, edit and delete student information using localStorage.",
+    category: "CRUD APPLICATION",
+    desc: "A browser-based student record manager supporting adding, editing, searching, and deleting records via localStorage.",
     link: "https://sumityadavproj.netlify.app/",
     tech: ["HTML", "CSS", "JavaScript", "localStorage"],
     icon: <FaUsers />,
@@ -67,8 +65,8 @@ const projects = [
     id: 5,
     number: "05",
     title: "Weather App",
-    category: "WEATHER APPLICATION",
-    desc: "A weather application featuring live weather information, dynamic weather icons and a responsive interface.",
+    category: "API APPLICATION",
+    desc: "A live weather lookup application fetching real-time forecast data with responsive layout support.",
     link: "https://sumityadavproject.netlify.app/",
     tech: ["JavaScript", "API Integration", "CSS"],
     icon: <FaCloudSun />,
@@ -79,27 +77,26 @@ const projects = [
     id: 6,
     number: "06",
     title: "Tic-Tac-Toe Game",
-    category: "WEB GAME",
-    desc: "A classic Tic-Tac-Toe game with a modern interface, allowing players to enjoy the timeless game in a digital format.",
+    category: "BROWSER GAME",
+    desc: "An interactive two-player Tic-Tac-Toe browser game built with vanilla JavaScript and clean state handling.",
     link: "https://tictacsy.netlify.app/",
     tech: ["HTML", "CSS", "JavaScript"],
     icon: <FaCheckCircle />,
     color: "pink",
     github: "",
-
   },
   {
     id: 7,
     number: "07",
     title: "Todo List App",
-    category: "WEB APPLICATION",
-    desc: "A simple and intuitive Todo List application that allows users to manage their tasks efficiently with a clean interface.",
+    category: "PRODUCTIVITY APP",
+    desc: "A lightweight task manager in React for organizing daily tasks with persistent local storage.",
     link: "https://todospark-sy.vercel.app/",
     tech: ["React.js", "CSS", "Local Storage"],
     icon: <FaLaptopCode />,
     color: "purple",
     github: "",
-  }
+  },
 ];
 
 const Projects = () => {
@@ -111,23 +108,20 @@ const Projects = () => {
       <div className="projects-container">
         <motion.div
           className="projects-heading"
-          initial={{ opacity: 0, y: 25 }}
+          initial={{ opacity: 0, y: 18 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.3 }}
-          transition={{ duration: 0.65 }}
+          transition={{ duration: 0.45 }}
         >
           <span className="projects-eyebrow">
-            <HiSparkles />
-            SELECTED WORK
+            <FaFolderOpen />
+            WORK
           </span>
 
-          <h2>
-            My <span>Projects.</span>
-          </h2>
+          <h2>Selected Projects.</h2>
 
           <p>
-            A collection of projects where ideas turn into working
-            digital experiences.
+            Web applications, utilities, and frontend projects built and deployed.
           </p>
         </motion.div>
 
@@ -136,17 +130,12 @@ const Projects = () => {
             <motion.article
               key={project.id}
               className={`project-card project-${project.color}`}
-              initial={{ opacity: 0, y: 45 }}
+              initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.15 }}
               transition={{
-                duration: 0.6,
-                delay: index * 0.13,
-              }}
-              whileHover={{
-                y: -9,
-                rotateX: 2,
-                transition: { duration: 0.25 },
+                duration: 0.4,
+                delay: (index % 3) * 0.08,
               }}
             >
               <div className="project-card-top">
@@ -159,13 +148,9 @@ const Projects = () => {
               </div>
 
               <div className="project-visual">
-                <div className="project-visual-orb" />
                 <div className="project-icon">
                   {project.icon}
                 </div>
-                <span className="project-visual-sparkle">
-                  <HiSparkles />
-                </span>
               </div>
 
               <div className="project-card-content">
@@ -212,16 +197,10 @@ const Projects = () => {
           ))}
         </div>
 
-        <motion.div
-          className="projects-bottom-note"
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.7, delay: 0.2 }}
-        >
+        <div className="projects-bottom-note">
           <FaReact />
-          <span>Designed with curiosity. Built with code.</span>
-        </motion.div>
+          <span>Built with React, JavaScript, and modern web standards.</span>
+        </div>
       </div>
     </section>
   );

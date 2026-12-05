@@ -1,17 +1,13 @@
-
 import { motion } from "framer-motion";
 import {
   FaExternalLinkAlt,
   FaAward,
   FaCertificate,
-  FaShieldAlt,
+  FaCheckCircle,
 } from "react-icons/fa";
-import { HiSparkles } from "react-icons/hi2";
 
-import delTech from "../assets/Del_technology.png";
 import deloitte from "../assets/Deloitte.png";
 import edureka from "../assets/edureka.png";
-import simplilearn from "../assets/simplelearn.png";
 import udemy from "../assets/Udemy.png";
 import Claude from "../assets/Claude.png";
 import trainx from "../assets/TrainX.png";
@@ -27,14 +23,12 @@ const certificates = [
     number: "01",
   },
   {
-    
-  id: 2,
-  title: "Data Structure and Algorithm",
-  issuer: "TrainX",
-  link: "https://drive.google.com/file/d/1dz_nawZPeEiMN8R5nyPMOQFkpulAZb1Z/view?usp=sharing",
-  img: trainx,
-  number: "02",
-
+    id: 2,
+    title: "Data Structure and Algorithm",
+    issuer: "TrainX",
+    link: "https://drive.google.com/file/d/1dz_nawZPeEiMN8R5nyPMOQFkpulAZb1Z/view?usp=sharing",
+    img: trainx,
+    number: "02",
   },
   {
     id: 3,
@@ -53,16 +47,13 @@ const certificates = [
     number: "04",
   },
   {
-    
-  id: 5,
-  title: "Web Development Internship",
-  issuer: "NetTech India",
-  link: "https://drive.google.com/file/d/1lGqFqT8m26Kp1nfkMJFgTfYi_grqMFpY/view?usp=sharing",
-  img: nettech,
-  number: "05",
-},
-
-  
+    id: 5,
+    title: "Web Development Internship",
+    issuer: "NetTech India",
+    link: "https://drive.google.com/file/d/1lGqFqT8m26Kp1nfkMJFgTfYi_grqMFpY/view?usp=sharing",
+    img: nettech,
+    number: "05",
+  },
   {
     id: 6,
     title: "AI Learning Certification",
@@ -80,52 +71,43 @@ const Certificates = () => {
       <div className="certificates-glow certificates-glow-two" />
 
       <div className="certificates-container">
-        {/* Heading */}
         <motion.div
           className="certificates-heading"
-          initial={{ opacity: 0, y: 25 }}
+          initial={{ opacity: 0, y: 18 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.3 }}
-          transition={{ duration: 0.65 }}
+          transition={{ duration: 0.45 }}
         >
           <span className="certificates-eyebrow">
-            <HiSparkles />
-            LEARNING & ACHIEVEMENTS
+            <FaAward />
+            CREDENTIALS
           </span>
 
-          <h2>
-            My <span>Certificates.</span>
-          </h2>
+          <h2>Certificates.</h2>
 
           <p>
-            Every certificate represents a step forward in my
-            learning journey and technical development.
+            Courses, internships, and technical certifications completed.
           </p>
 
           <div className="certificates-count">
             <FaAward />
             <span>
-              <strong>{certificates.length}</strong> Certificates
+              <strong>{certificates.length}</strong> Verified Credentials
             </span>
           </div>
         </motion.div>
 
-        {/* Certificate cards */}
         <div className="certificates-grid">
           {certificates.map((cert, index) => (
             <motion.article
               key={cert.id}
               className="certificate-card"
-              initial={{ opacity: 0, y: 35 }}
+              initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.15 }}
               transition={{
-                duration: 0.55,
-                delay: (index % 3) * 0.1,
-              }}
-              whileHover={{
-                y: -7,
-                transition: { duration: 0.25 },
+                duration: 0.4,
+                delay: (index % 3) * 0.08,
               }}
             >
               <div className="certificate-preview">
@@ -155,15 +137,15 @@ const Certificates = () => {
 
                   <span className="certificate-image-overlay">
                     <FaExternalLinkAlt />
-                    Preview Certificate
+                    Open Document
                   </span>
                 </a>
               </div>
 
               <div className="certificate-card-content">
                 <span className="certificate-verified-label">
-                  <FaShieldAlt />
-                  CERTIFICATE
+                  <FaCheckCircle />
+                  VERIFIED
                 </span>
 
                 <h3>{cert.title}</h3>
@@ -186,16 +168,10 @@ const Certificates = () => {
           ))}
         </div>
 
-        <motion.div
-          className="certificates-footer-note"
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-        >
+        <div className="certificates-footer-note">
           <FaAward />
-          <span>Always learning. Always improving.</span>
-        </motion.div>
+          <span>Continuous coursework and hands-on engineering practice.</span>
+        </div>
       </div>
     </section>
   );

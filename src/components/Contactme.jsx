@@ -1,16 +1,15 @@
-
 import { useState } from "react";
 import { motion } from "framer-motion";
-import { FaWhatsapp } from "react-icons/fa";
 import {
+  FaWhatsapp,
   FaGithub,
   FaLinkedin,
   FaEnvelope,
   FaPaperPlane,
   FaCheckCircle,
   FaCode,
+  FaPhoneAlt,
 } from "react-icons/fa";
-import { HiSparkles } from "react-icons/hi2";
 import emailjs from "emailjs-com";
 
 const socials = [
@@ -35,10 +34,10 @@ const socials = [
     icon: <FaCode />,
   },
   {
-    name: "Whatsapp",
+    name: "WhatsApp",
     href: "https://wa.me/918887905495",
     icon: <FaWhatsapp />,
-  }
+  },
 ];
 
 const Contact = () => {
@@ -85,7 +84,7 @@ const Contact = () => {
         "ebKDF7AWzup_etuSD"
       );
 
-      setStatus("Message sent successfully! Thank you for reaching out.");
+      setStatus("Message sent. I will get back to you shortly.");
       setSuccess(true);
 
       setFormData({
@@ -96,7 +95,7 @@ const Contact = () => {
     } catch (error) {
       console.error("EmailJS error:", error);
       setStatus(
-        "Unable to send your message. Please try again or contact me by email."
+        "Could not send the message right now. Please email me directly."
       );
     } finally {
       setSending(false);
@@ -109,53 +108,46 @@ const Contact = () => {
       <div className="contact-bg-glow contact-bg-glow-two" />
 
       <div className="contact-container">
-        {/* Heading */}
         <motion.div
           className="contact-heading"
-          initial={{ opacity: 0, y: 25 }}
+          initial={{ opacity: 0, y: 18 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.3 }}
-          transition={{ duration: 0.65 }}
+          transition={{ duration: 0.45 }}
         >
           <span className="contact-eyebrow">
-            <HiSparkles />
-            LET'S CONNECT
+            <FaEnvelope />
+            CONTACT
           </span>
 
-          <h2>
-            Get In <span>Touch.</span>
-          </h2>
+          <h2>Get in Touch.</h2>
 
           <p>
-            Have a project idea, an opportunity, or just want to
-            connect? I'd love to hear from you.
+            Have a website project, freelance inquiry, or developer role? Send a message below.
           </p>
         </motion.div>
 
         <div className="contact-layout">
-          {/* Left information panel */}
           <motion.div
             className="contact-info-panel"
-            initial={{ opacity: 0, x: -30 }}
-            whileInView={{ opacity: 1, x: 0 }}
+            initial={{ opacity: 0, y: 18 }}
+            whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.65 }}
+            transition={{ duration: 0.45 }}
           >
             <div className="contact-info-top">
               <div className="contact-info-icon">
                 <FaPaperPlane />
               </div>
 
-              <span className="contact-info-label">CONTACT DETAILS</span>
+              <span className="contact-info-label">DIRECT CONTACT</span>
             </div>
 
-            <h3>
-              Let's build something <span>great.</span>
-            </h3>
+            <h3>Start a conversation.</h3>
 
             <p className="contact-info-description">
-              I'm interested in web development, meaningful projects
-              and opportunities to grow as a developer.
+              Available for React.js development, business websites,
+              full-stack web applications, and site redesigns.
             </p>
 
             <a
@@ -167,19 +159,19 @@ const Contact = () => {
               </span>
 
               <span className="contact-email-content">
-                <span>Email me at</span>
+                <span>Email</span>
                 <strong>yadavvishal0199@gmail.com</strong>
               </span>
             </a>
 
             <div className="contact-social-heading">
-              <span>FIND ME ONLINE</span>
+              <span>PROFILES</span>
               <span className="contact-social-line" />
             </div>
 
             <div className="contact-social-list">
-              {socials.map((social, index) => (
-                <motion.a
+              {socials.map((social) => (
+                <a
                   key={social.name}
                   href={social.href}
                   target={social.name === "Email" ? undefined : "_blank"}
@@ -191,36 +183,30 @@ const Contact = () => {
                   aria-label={social.name}
                   title={social.name}
                   className="contact-social-link"
-                  initial={{ opacity: 0, y: 10 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: index * 0.08 }}
-                  whileHover={{ y: -4, scale: 1.05 }}
                 >
                   {social.icon}
                   <span>{social.name}</span>
-                </motion.a>
+                </a>
               ))}
             </div>
 
             <div className="contact-note">
-              <HiSparkles />
-              <span>Thanks for visiting my portfolio!</span>
+              <FaCheckCircle />
+              <span>Typically replies within 24 hours.</span>
             </div>
           </motion.div>
 
-          {/* Contact form */}
           <motion.div
             className="contact-form-panel"
-            initial={{ opacity: 0, x: 30 }}
-            whileInView={{ opacity: 1, x: 0 }}
+            initial={{ opacity: 0, y: 18 }}
+            whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.65, delay: 0.1 }}
+            transition={{ duration: 0.45, delay: 0.08 }}
           >
             <div className="contact-form-heading">
-              <span className="contact-form-label">SEND A MESSAGE</span>
-              <h3>Let's talk about your idea.</h3>
-              <p>Fill in the details below and I'll receive your message.</p>
+              <span className="contact-form-label">MESSAGE FORM</span>
+              <h3>Send project details.</h3>
+              <p>Share what you are looking to build and I will follow up.</p>
             </div>
 
             <form className="contact-form" onSubmit={sendEmail}>
@@ -232,7 +218,7 @@ const Contact = () => {
                   name="name"
                   value={formData.name}
                   onChange={handleChange}
-                  placeholder="Enter your full name"
+                  placeholder="Enter your name"
                   autoComplete="name"
                   maxLength={100}
                   required
@@ -257,13 +243,13 @@ const Contact = () => {
               </div>
 
               <div className="contact-field">
-                <label htmlFor="contact-message">Your Message</label>
+                <label htmlFor="contact-message">Message</label>
                 <textarea
                   id="contact-message"
                   name="message"
                   value={formData.message}
                   onChange={handleChange}
-                  placeholder="Tell me a little about your project..."
+                  placeholder="Briefly describe your project or inquiry..."
                   rows={5}
                   maxLength={3000}
                   required
@@ -281,7 +267,7 @@ const Contact = () => {
               >
                 {sending ? (
                   <>
-                    Sending Message...
+                    Sending...
                     <span className="contact-spinner" />
                   </>
                 ) : (
@@ -308,17 +294,46 @@ const Contact = () => {
           </motion.div>
         </div>
 
-        {/* Footer */}
         <footer className="contact-footer">
-          <a href="https://portfoliosumit2.netlify.app/" className="contact-footer-brand">
-            SUMIT<span>.</span>
-          </a>
+          <div className="contact-footer-top">
+            <a href="#home" className="contact-footer-brand">
+              SUMIT YADAV
+            </a>
 
-          <p style={{ fontWeight: "bold", fontSize: "10px" }}>Designed and built with passion.</p>
+            <div className="footer-action-buttons">
+              <a
+                href="tel:+918887905495"
+                className="footer-action-btn footer-call-btn"
+                aria-label="Call Sumit Yadav"
+              >
+                <span className="footer-btn-icon">
+                  <FaPhoneAlt />
+                </span>
+                <span className="footer-btn-label">Call Now</span>
+              </a>
 
-          <span className="contact-footer-copy" style={{ fontWeight: "bold", fontSize: "10px" }}>
-            © {new Date().getFullYear()} Sumit Yadav
-          </span>
+              <a
+                href="https://wa.me/918887905495"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="footer-action-btn footer-whatsapp-btn"
+                aria-label="Chat on WhatsApp with Sumit Yadav"
+              >
+                <span className="footer-btn-icon">
+                  <FaWhatsapp />
+                </span>
+                <span className="footer-btn-label">WhatsApp</span>
+              </a>
+            </div>
+          </div>
+
+          <div className="contact-footer-bottom">
+            <p>Web Developer — Mumbai, India</p>
+
+            <span className="contact-footer-copy">
+              © {new Date().getFullYear()} Sumit Yadav
+            </span>
+          </div>
         </footer>
       </div>
     </section>

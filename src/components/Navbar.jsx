@@ -1,4 +1,3 @@
-
 import { useState, useEffect } from "react";
 import { Link } from "react-scroll";
 import {
@@ -57,7 +56,6 @@ const Navbar = () => {
           scrolled ? "navbar-scrolled" : ""
         }`}
       >
-        {/* Logo */}
         <Link
           to="home"
           smooth
@@ -65,17 +63,14 @@ const Navbar = () => {
           className="navbar-brand"
           onClick={() => closeMenu("home")}
         >
-          <span className="brand-icon">
-            <FaCode />
-          </span>
+          
 
           <span className="brand-name">
-            SUMIT-YADAV<span className="brand-accent">🩷</span>
-            
+            SUMIT YADAV
+           
           </span>
         </Link>
 
-        {/* Desktop Navigation */}
         <ul className="navbar-links">
           {links.map(({ id, name, link }) => (
             <li key={id} className="navbar-item">
@@ -98,7 +93,6 @@ const Navbar = () => {
           ))}
         </ul>
 
-        {/* Contact CTA */}
         <Link
           to="contact"
           smooth
@@ -107,11 +101,10 @@ const Navbar = () => {
           onClick={() => closeMenu("contact")}
           className="navbar-cta"
         >
-          Let's Talk
+          Contact
           <FaArrowUp className="cta-arrow" />
         </Link>
 
-        {/* Mobile Menu Button */}
         <button
           type="button"
           className="mobile-menu-button"
@@ -124,7 +117,6 @@ const Navbar = () => {
         </button>
       </nav>
 
-      {/* Mobile Navigation */}
       <div
         className={`mobile-menu-overlay ${
           nav ? "mobile-menu-open" : ""
@@ -138,7 +130,7 @@ const Navbar = () => {
           onClick={(event) => event.stopPropagation()}
         >
           <li className="mobile-menu-heading">
-            <span>EXPLORE</span>
+            <span>SECTIONS</span>
             <span className="mobile-menu-dot" />
           </li>
 
@@ -164,7 +156,7 @@ const Navbar = () => {
           ))}
 
           <li className="mobile-menu-footer">
-            <span>LET'S BUILD SOMETHING GREAT.</span>
+            <span>SUMIT YADAV — WEB DEVELOPER</span>
           </li>
         </ul>
       </div>
