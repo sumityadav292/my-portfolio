@@ -13,7 +13,7 @@ import profile from "../assets/sumit.png";
 const skills = ["React.js", "JavaScript", "Node.js", "MongoDB"];
 
 const CV_URL =
-  "https://drive.google.com/uc?export=download&id=1A8eBcYoZO1VF0mUsESLUR3Rdo3ZQ2mJN";
+  "https://drive.google.com/";
 
 const Hero = () => {
   return (
