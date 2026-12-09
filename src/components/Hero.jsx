@@ -72,24 +72,7 @@ const Hero = () => {
           </div>
 
           <div className="hero-actions">
-            <a
-              href={CV_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hero-cv-button"
-              aria-label="Download Sumit Yadav's CV"
-            >
-              <span className="hero-cv-icon">
-                <FaDownload />
-              </span>
-
-              <span className="hero-cv-text">
-                <strong>Download CV</strong>
-                <small>Resume &amp; background</small>
-              </span>
-
-              <FaArrowRight className="hero-cv-arrow" />
-            </a>
+           
 
             <a
               href="#contact"
